@@ -22,7 +22,7 @@ const HeroSection = () => {
           className="font-display text-foreground leading-none"
           style={{ fontSize: "clamp(4rem, 15vw, 12rem)" }}
         >
-          ALEX RIVERA
+          YASHWANTH S
         </motion.h1>
 
         <motion.div
