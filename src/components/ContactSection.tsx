@@ -79,7 +79,7 @@ const ContactSection = () => {
       {/* Footer */}
       <div className="max-w-[1400px] mx-auto mt-[15vh] pt-8 border-t border-border">
         <p className="text-muted-foreground font-body text-sm">
-          © 2026 Alex Rivera. All rights reserved.
+          © 2026 Yashwanth S. All rights reserved.
         </p>
       </div>
     </section>
