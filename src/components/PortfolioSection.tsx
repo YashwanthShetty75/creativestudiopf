@@ -18,11 +18,12 @@ const filters: { label: string; value: Category }[] = [
 ];
 
 const projects = [
-  { image: projectVideo, title: "Urban Motion 2024", category: "video" as const, tag: "Video", tagColor: "text-primary" },
-  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
-  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design" as const, tag: "Graphic Design", tagColor: "text-primary" },
-  { image: projectVideo2, title: "Mountain Documentary", category: "video" as const, tag: "Video", tagColor: "text-primary" },
-  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
+  { image: projectVideo, title: "Urban Motion 2024", category: "video" as const, tag: "Video", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary", video: undefined as string | undefined },
+  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design" as const, tag: "Graphic Design", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectVideo2, title: "Mountain Documentary", category: "video" as const, tag: "Video", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary", video: undefined as string | undefined },
+  { image: projectVideo, title: "Clipchamp Edit", category: "video" as const, tag: "Video", tagColor: "text-primary", video: "/videos/clipchamp-edit.mp4" },
 ];
 
 const PortfolioSection = () => {
@@ -69,12 +70,24 @@ const PortfolioSection = () => {
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative aspect-video overflow-hidden border-glass bg-muted cursor-pointer hover:border-primary transition-colors duration-500"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
-                />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    muted
+                    loop
+                    playsInline
+                    autoPlay
+                    className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+                  />
+                )}
                 <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background to-transparent translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   <span className={`text-sm font-body ${project.tagColor}`}>{project.tag}</span>
                   <h3 className="font-display text-foreground text-xl mt-1">{project.title}</h3>

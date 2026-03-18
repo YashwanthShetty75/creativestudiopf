@@ -27,7 +27,7 @@ const ContactSection = () => {
               Ready to start your next project? Let's build something unforgettable.
             </p>
             <div className="flex gap-5 text-2xl">
-              <a href="#" className="text-foreground hover:text-primary transition-colors duration-300" aria-label="Instagram">
+              <a href="https://www.instagram.com/all_editz75?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors duration-300" aria-label="Instagram">
                 <Instagram />
               </a>
               <a href="#" className="text-foreground hover:text-primary transition-colors duration-300" aria-label="LinkedIn">
@@ -79,7 +79,7 @@ const ContactSection = () => {
       {/* Footer */}
       <div className="max-w-[1400px] mx-auto mt-[15vh] pt-8 border-t border-border">
         <p className="text-muted-foreground font-body text-sm">
-          © 2026 Alex Rivera. All rights reserved.
+          © 2026 Yashwanth S. All rights reserved.
         </p>
       </div>
     </section>
