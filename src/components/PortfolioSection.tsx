@@ -18,11 +18,12 @@ const filters: { label: string; value: Category }[] = [
 ];
 
 const projects = [
-  { image: projectVideo, title: "Urban Motion 2024", category: "video" as const, tag: "Video", tagColor: "text-primary" },
-  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
-  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design" as const, tag: "Graphic Design", tagColor: "text-primary" },
-  { image: projectVideo2, title: "Mountain Documentary", category: "video" as const, tag: "Video", tagColor: "text-primary" },
-  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
+  { image: projectVideo, title: "Urban Motion 2024", category: "video" as const, tag: "Video", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary", video: undefined as string | undefined },
+  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design" as const, tag: "Graphic Design", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectVideo2, title: "Mountain Documentary", category: "video" as const, tag: "Video", tagColor: "text-primary", video: undefined as string | undefined },
+  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary", video: undefined as string | undefined },
+  { image: projectVideo, title: "Clipchamp Edit", category: "video" as const, tag: "Video", tagColor: "text-primary", video: "/videos/clipchamp-edit.mp4" },
 ];
 
 const PortfolioSection = () => {
