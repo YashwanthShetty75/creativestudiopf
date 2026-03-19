@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
+import { supabase } from "@/integrations/supabase/client";
+import { Play } from "lucide-react";
 
 import projectVideo from "@/assets/project-video.jpg";
 import projectPpt from "@/assets/project-ppt.jpg";
@@ -17,22 +19,60 @@ const filters: { label: string; value: Category }[] = [
   { label: "Design", value: "design" },
 ];
 
-const projects = [
-  { image: projectVideo, title: "Urban Motion 2024", category: "video" as const, tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit.mp4" },
-  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
-  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design" as const, tag: "Graphic Design", tagColor: "text-primary" },
-  { image: projectVideo2, title: "Mountain Documentary", category: "video" as const, tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit2.mp4" },
-  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt" as const, tag: "PowerPoint", tagColor: "text-secondary" },
+interface ProjectItem {
+  image?: string;
+  title: string;
+  category: "video" | "ppt" | "design";
+  tag: string;
+  tagColor: string;
+  videoUrl?: string;
+}
+
+// Static projects (existing work)
+const staticProjects: ProjectItem[] = [
+  { image: projectVideo, title: "Urban Motion 2024", category: "video", tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit.mp4" },
+  { image: projectPpt, title: "TechCorp Series B Deck", category: "ppt", tag: "PowerPoint", tagColor: "text-secondary" },
+  { image: projectPoster, title: "Cyberpunk Event Poster", category: "design", tag: "Graphic Design", tagColor: "text-primary" },
+  { image: projectVideo2, title: "Mountain Documentary", category: "video", tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit2.mp4" },
+  { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt", tag: "PowerPoint", tagColor: "text-secondary" },
 ];
 
 const PortfolioSection = () => {
   const [active, setActive] = useState<Category>("all");
+  const [dbProjects, setDbProjects] = useState<ProjectItem[]>([]);
+  const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
-  const filtered = active === "all" ? projects : projects.filter((p) => p.category === active);
+  useEffect(() => {
+    fetchVideos();
+  }, []);
 
-  const handleClick = (project: typeof projects[0]) => {
-    if ('videoUrl' in project && project.videoUrl) {
-      window.open(project.videoUrl, "_blank");
+  const fetchVideos = async () => {
+    const { data } = await supabase
+      .from("portfolio_videos")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (data) {
+      const mapped: ProjectItem[] = data.map((v: any) => {
+        const { data: urlData } = supabase.storage.from("portfolio-videos").getPublicUrl(v.storage_path);
+        return {
+          title: v.title,
+          category: v.category as "video" | "ppt" | "design",
+          tag: v.tag,
+          tagColor: "text-primary",
+          videoUrl: urlData.publicUrl,
+        };
+      });
+      setDbProjects(mapped);
+    }
+  };
+
+  const allProjects = [...dbProjects, ...staticProjects];
+  const filtered = active === "all" ? allProjects : allProjects.filter((p) => p.category === active);
+
+  const handleClick = (project: ProjectItem) => {
+    if (project.videoUrl) {
+      setPlayingVideo(project.videoUrl);
     }
   };
 
@@ -75,18 +115,33 @@ const PortfolioSection = () => {
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => handleClick(project)}
                 className={`group relative aspect-video overflow-hidden border-glass bg-muted transition-colors duration-500 ${
-                  'videoUrl' in project && project.videoUrl ? 'cursor-pointer hover:border-primary' : 'hover:border-primary cursor-default'
+                  project.videoUrl ? "cursor-pointer hover:border-primary" : "hover:border-primary cursor-default"
                 }`}
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                  style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
-                />
-                {'videoUrl' in project && project.videoUrl && (
-                  <div className="absolute top-4 right-4 bg-primary/80 text-primary-foreground px-3 py-1 text-xs font-body uppercase tracking-wider">
-                    ▶ Play Video
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+                  />
+                ) : project.videoUrl ? (
+                  <video
+                    src={project.videoUrl}
+                    className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                    style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+                    muted
+                    preload="metadata"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-muted flex items-center justify-center">
+                    <Play className="text-muted-foreground" size={48} />
+                  </div>
+                )}
+
+                {project.videoUrl && (
+                  <div className="absolute top-4 right-4 bg-primary/80 text-primary-foreground px-3 py-1 text-xs font-body uppercase tracking-wider flex items-center gap-1">
+                    <Play size={12} /> Play Video
                   </div>
                 )}
                 <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background to-transparent translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
@@ -98,6 +153,40 @@ const PortfolioSection = () => {
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Video Player Modal */}
+      <AnimatePresence>
+        {playingVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4"
+            onClick={() => setPlayingVideo(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.9 }}
+              className="w-full max-w-5xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <video
+                src={playingVideo}
+                controls
+                autoPlay
+                className="w-full aspect-video bg-muted"
+              />
+              <button
+                onClick={() => setPlayingVideo(null)}
+                className="mt-4 text-muted-foreground hover:text-foreground font-body text-sm transition-colors"
+              >
+                ✕ Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
