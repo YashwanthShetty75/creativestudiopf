@@ -76,6 +76,8 @@ const PortfolioSection = () => {
   const handleClick = (project: ProjectItem) => {
     if (project.videoUrl) {
       setPlayingVideo(project.videoUrl);
+    } else if (project.image) {
+      setViewingImage(project.image);
     }
   };
 
