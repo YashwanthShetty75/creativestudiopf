@@ -36,6 +36,7 @@ const staticProjects: ProjectItem[] = [
   { image: projectPoster, title: "Cyberpunk Event Poster", category: "design", tag: "Graphic Design", tagColor: "text-primary" },
   { image: projectVideo2, title: "Mountain Documentary", category: "video", tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit2.mp4" },
   { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt", tag: "PowerPoint", tagColor: "text-secondary" },
+  { image: projectPlaeto, title: "Plaeto Shoes Ad Poster", category: "design", tag: "Graphic Design", tagColor: "text-primary" },
 ];
 
 const PortfolioSection = () => {
