@@ -43,6 +43,7 @@ const PortfolioSection = () => {
   const [active, setActive] = useState<Category>("all");
   const [dbProjects, setDbProjects] = useState<ProjectItem[]>([]);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+  const [viewingImage, setViewingImage] = useState<string | null>(null);
 
   useEffect(() => {
     fetchVideos();
@@ -75,6 +76,8 @@ const PortfolioSection = () => {
   const handleClick = (project: ProjectItem) => {
     if (project.videoUrl) {
       setPlayingVideo(project.videoUrl);
+    } else if (project.image) {
+      setViewingImage(project.image);
     }
   };
 
@@ -116,9 +119,7 @@ const PortfolioSection = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => handleClick(project)}
-                className={`group relative aspect-video overflow-hidden border-glass bg-muted transition-colors duration-500 ${
-                  project.videoUrl ? "cursor-pointer hover:border-primary" : "hover:border-primary cursor-default"
-                }`}
+                className="group relative aspect-video overflow-hidden border-glass bg-muted transition-colors duration-500 cursor-pointer hover:border-primary"
               >
                 {project.image ? (
                   <img
@@ -181,6 +182,39 @@ const PortfolioSection = () => {
               />
               <button
                 onClick={() => setPlayingVideo(null)}
+                className="mt-4 text-muted-foreground hover:text-foreground font-body text-sm transition-colors"
+              >
+                ✕ Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Image Lightbox Modal */}
+      <AnimatePresence>
+        {viewingImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4"
+            onClick={() => setViewingImage(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.9 }}
+              className="max-w-4xl max-h-[90vh] flex flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={viewingImage}
+                alt="Portfolio piece"
+                className="max-w-full max-h-[80vh] object-contain"
+              />
+              <button
+                onClick={() => setViewingImage(null)}
                 className="mt-4 text-muted-foreground hover:text-foreground font-body text-sm transition-colors"
               >
                 ✕ Close
