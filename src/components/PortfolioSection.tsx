@@ -119,8 +119,7 @@ const PortfolioSection = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => handleClick(project)}
-                className={`group relative aspect-video overflow-hidden border-glass bg-muted transition-colors duration-500 cursor-pointer hover:border-primary`}
-                }`}
+                className="group relative aspect-video overflow-hidden border-glass bg-muted transition-colors duration-500 cursor-pointer hover:border-primary"
               >
                 {project.image ? (
                   <img
