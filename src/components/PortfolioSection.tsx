@@ -9,6 +9,7 @@ import projectPpt from "@/assets/project-ppt.jpg";
 import projectPoster from "@/assets/project-poster.jpg";
 import projectVideo2 from "@/assets/project-video2.jpg";
 import projectPpt2 from "@/assets/project-ppt2.jpg";
+import projectPlaeto from "@/assets/project-plaeto.png";
 
 type Category = "all" | "video" | "ppt" | "design";
 
