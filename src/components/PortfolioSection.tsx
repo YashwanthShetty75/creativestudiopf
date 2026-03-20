@@ -43,6 +43,7 @@ const PortfolioSection = () => {
   const [active, setActive] = useState<Category>("all");
   const [dbProjects, setDbProjects] = useState<ProjectItem[]>([]);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+  const [viewingImage, setViewingImage] = useState<string | null>(null);
 
   useEffect(() => {
     fetchVideos();
