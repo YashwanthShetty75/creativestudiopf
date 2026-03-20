@@ -9,6 +9,7 @@ import projectPpt from "@/assets/project-ppt.jpg";
 import projectPoster from "@/assets/project-poster.jpg";
 import projectVideo2 from "@/assets/project-video2.jpg";
 import projectPpt2 from "@/assets/project-ppt2.jpg";
+import projectPlaeto from "@/assets/project-plaeto.png";
 
 type Category = "all" | "video" | "ppt" | "design";
 
@@ -35,6 +36,7 @@ const staticProjects: ProjectItem[] = [
   { image: projectPoster, title: "Cyberpunk Event Poster", category: "design", tag: "Graphic Design", tagColor: "text-primary" },
   { image: projectVideo2, title: "Mountain Documentary", category: "video", tag: "Video", tagColor: "text-primary", videoUrl: "/videos/clipchamp-edit2.mp4" },
   { image: projectPpt2, title: "StartUp Pitch Deck", category: "ppt", tag: "PowerPoint", tagColor: "text-secondary" },
+  { image: projectPlaeto, title: "Plaeto Shoes Ad Poster", category: "design", tag: "Graphic Design", tagColor: "text-primary" },
 ];
 
 const PortfolioSection = () => {
