@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      certificates: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_path: string
+          issued_by: string | null
+          issued_date: string | null
+          title: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_path: string
+          issued_by?: string | null
+          issued_date?: string | null
+          title: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string
+          issued_by?: string | null
+          issued_date?: string | null
+          title?: string
+          uploaded_by?: string | null
+        }
+        Relationships: []
+      }
       portfolio_videos: {
         Row: {
           category: string
