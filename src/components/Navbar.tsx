@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const links = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#portfolio" },
+  { label: "Certificates", href: "/certificates", isRoute: true },
   { label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -19,10 +23,16 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof links[0]) => {
     e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
+    if ((link as any).isRoute) {
+      navigate(link.href);
+    } else if (location.pathname !== "/") {
+      navigate("/" + link.href);
+    } else {
+      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -44,7 +54,7 @@ const Navbar = () => {
           <a
             key={link.href}
             href={link.href}
-            onClick={(e) => handleClick(e, link.href)}
+            onClick={(e) => handleClick(e, link)}
             className="text-sm uppercase tracking-[0.1em] text-muted-foreground hover:text-primary transition-colors duration-300 font-body"
           >
             {link.label}
@@ -74,7 +84,7 @@ const Navbar = () => {
             <a
               key={link.href}
               href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
+              onClick={(e) => handleClick(e, link)}
               className="font-display text-4xl text-foreground hover:text-primary transition-colors"
             >
               {link.label}
