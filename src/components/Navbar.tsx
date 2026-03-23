@@ -23,10 +23,16 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof links[0]) => {
     e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
+    if ((link as any).isRoute) {
+      navigate(link.href);
+    } else if (location.pathname !== "/") {
+      navigate("/" + link.href);
+    } else {
+      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
