@@ -84,7 +84,7 @@ const Navbar = () => {
             <a
               key={link.href}
               href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
+              onClick={(e) => handleClick(e, link)}
               className="font-display text-4xl text-foreground hover:text-primary transition-colors"
             >
               {link.label}
