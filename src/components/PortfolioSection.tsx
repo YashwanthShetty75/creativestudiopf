@@ -74,8 +74,8 @@ const PortfolioSection = () => {
   const filtered = active === "all" ? allProjects : allProjects.filter((p) => p.category === active);
 
   const handleClick = (project: ProjectItem) => {
-    if (project.videoUrl) {
-      setPlayingVideo(project.videoUrl);
+    if (project.category === "video") {
+      window.open("https://drive.google.com/drive/folders/1hO6Z-bF7T1FL87SerhxliWNpV6o6kGRF?usp=drive_link", "_blank");
     } else if (project.image) {
       setViewingImage(project.image);
     }
