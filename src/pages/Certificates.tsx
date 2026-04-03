@@ -269,7 +269,7 @@ const Certificates = () => {
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
-                    src={getImageUrl(cert.image_path)}
+                    src={getImageUrl(cert)}
                     alt={cert.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
