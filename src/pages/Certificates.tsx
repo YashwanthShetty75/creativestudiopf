@@ -27,6 +27,29 @@ interface Certificate {
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
+const staticCertificates: Certificate[] = [
+  {
+    id: "static-1",
+    title: "Certificate of Achievement",
+    description: "Yashwanth S — Class 10, Vidyaniketan Public School",
+    image_path: "",
+    issued_by: "Vidyaniketan Public School",
+    issued_date: null,
+    created_at: null,
+    _staticUrl: "/certificates/cert-yashwanth.jpg",
+  },
+  {
+    id: "static-2",
+    title: "Selling Online",
+    description: "Online selling certification",
+    image_path: "",
+    issued_by: null,
+    issued_date: null,
+    created_at: null,
+    _staticUrl: "/certificates/cert-selling-online.jpg",
+  },
+] as any;
+
 const Certificates = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
