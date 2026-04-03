@@ -284,7 +284,7 @@ const Certificates = () => {
                     <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{cert.description}</p>
                   )}
                 </div>
-                {isAdmin && (
+                {isAdmin && !cert.id.startsWith("static") && (
                   <button
                     onClick={(e) => { e.stopPropagation(); handleDelete(cert); }}
                     className="absolute top-2 right-2 p-2 bg-destructive/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
