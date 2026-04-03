@@ -250,7 +250,7 @@ const Certificates = () => {
               <div key={i} className="aspect-[4/3] bg-card animate-pulse rounded-md" />
             ))}
           </div>
-        ) : certificates.length === 0 ? (
+        ) : allCertificates.length === 0 ? (
           <div className="text-center py-20 text-muted-foreground">
             <Award className="h-16 w-16 mx-auto mb-4 opacity-30" />
             <p className="text-lg">No certificates yet</p>
