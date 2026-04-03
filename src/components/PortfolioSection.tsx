@@ -76,6 +76,8 @@ const PortfolioSection = () => {
   const handleClick = (project: ProjectItem) => {
     if (project.category === "video") {
       window.open("https://drive.google.com/drive/folders/1hO6Z-bF7T1FL87SerhxliWNpV6o6kGRF?usp=drive_link", "_blank");
+    } else if (project.category === "ppt") {
+      window.open("https://drive.google.com/drive/folders/1im3Yf-E9stjZvACXc9XSnGs19mM1nrGx?usp=drive_link", "_blank");
     } else if (project.image) {
       setViewingImage(project.image);
     }
