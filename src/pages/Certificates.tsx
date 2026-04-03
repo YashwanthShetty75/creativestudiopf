@@ -92,8 +92,10 @@ const Certificates = () => {
     setLoading(false);
   };
 
-  const getImageUrl = (path: string) =>
-    `${SUPABASE_URL}/storage/v1/object/public/certificates/${path}`;
+  const getImageUrl = (cert: any) =>
+    cert._staticUrl || `${SUPABASE_URL}/storage/v1/object/public/certificates/${cert.image_path}`;
+
+  const allCertificates = [...certificates, ...staticCertificates];
 
   const handleUpload = async () => {
     if (!file || !title) {
