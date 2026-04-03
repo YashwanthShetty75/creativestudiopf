@@ -27,6 +27,29 @@ interface Certificate {
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 
+const staticCertificates: Certificate[] = [
+  {
+    id: "static-1",
+    title: "Certificate of Achievement",
+    description: "Yashwanth S — Class 10, Vidyaniketan Public School",
+    image_path: "",
+    issued_by: "Vidyaniketan Public School",
+    issued_date: null,
+    created_at: null,
+    _staticUrl: "/certificates/cert-yashwanth.jpg",
+  },
+  {
+    id: "static-2",
+    title: "Selling Online",
+    description: "Online selling certification",
+    image_path: "",
+    issued_by: null,
+    issued_date: null,
+    created_at: null,
+    _staticUrl: "/certificates/cert-selling-online.jpg",
+  },
+] as any;
+
 const Certificates = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,8 +92,10 @@ const Certificates = () => {
     setLoading(false);
   };
 
-  const getImageUrl = (path: string) =>
-    `${SUPABASE_URL}/storage/v1/object/public/certificates/${path}`;
+  const getImageUrl = (cert: any) =>
+    cert._staticUrl || `${SUPABASE_URL}/storage/v1/object/public/certificates/${cert.image_path}`;
+
+  const allCertificates = [...certificates, ...staticCertificates];
 
   const handleUpload = async () => {
     if (!file || !title) {
@@ -225,7 +250,7 @@ const Certificates = () => {
               <div key={i} className="aspect-[4/3] bg-card animate-pulse rounded-md" />
             ))}
           </div>
-        ) : certificates.length === 0 ? (
+        ) : allCertificates.length === 0 ? (
           <div className="text-center py-20 text-muted-foreground">
             <Award className="h-16 w-16 mx-auto mb-4 opacity-30" />
             <p className="text-lg">No certificates yet</p>
@@ -233,18 +258,18 @@ const Certificates = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certificates.map((cert, i) => (
+            {allCertificates.map((cert, i) => (
               <motion.div
                 key={cert.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative bg-card rounded-md overflow-hidden border border-border hover:border-primary/40 transition-colors cursor-pointer"
-                onClick={() => setViewingImage(getImageUrl(cert.image_path))}
+                onClick={() => setViewingImage(getImageUrl(cert))}
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
-                    src={getImageUrl(cert.image_path)}
+                    src={getImageUrl(cert)}
                     alt={cert.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
@@ -259,7 +284,7 @@ const Certificates = () => {
                     <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{cert.description}</p>
                   )}
                 </div>
-                {isAdmin && (
+                {isAdmin && !cert.id.startsWith("static") && (
                   <button
                     onClick={(e) => { e.stopPropagation(); handleDelete(cert); }}
                     className="absolute top-2 right-2 p-2 bg-destructive/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
