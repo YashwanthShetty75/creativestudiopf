@@ -33,7 +33,7 @@ const staticCertificates: Certificate[] = [
     title: "Certificate of Achievement",
     description: "OutSkill (GrowthSchool) by Vaibhav Sisinty",
     image_path: "",
-    issued_by: "Vidyaniketan Public School",
+    issued_by: null,
     issued_date: null,
     created_at: null,
     _staticUrl: "/certificates/cert-yashwanth.jpg",
