@@ -31,7 +31,7 @@ const staticCertificates: Certificate[] = [
   {
     id: "static-1",
     title: "Certificate of Achievement",
-    description: "Yashwanth S — Class 10, Vidyaniketan Public School",
+    description: "OutSkill (GrowthSchool) by Vaibhav Sisinty",
     image_path: "",
     issued_by: "Vidyaniketan Public School",
     issued_date: null,
