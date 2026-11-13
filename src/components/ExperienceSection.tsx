@@ -2,9 +2,11 @@ import AnimatedSection from "./AnimatedSection";
 import teamPhoto from "@/assets/experience-team.jpeg.asset.json";
 import awardPhoto from "@/assets/experience-award.png.asset.json";
 
+const assetOrigin = "https://creativestudiopf.lovable.app";
+
 const photos = [
-  { src: teamPhoto.url, alt: "Yashwanth with colleagues at an event" },
-  { src: awardPhoto.url, alt: "Yashwanth receiving a Plaeto award" },
+  { src: `${assetOrigin}${teamPhoto.url}`, alt: "Yashwanth with colleagues at an event" },
+  { src: `${assetOrigin}${awardPhoto.url}`, alt: "Yashwanth receiving a Plaeto award" },
 ];
 
 const ExperienceSection = () => (
