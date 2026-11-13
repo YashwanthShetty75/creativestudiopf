@@ -1,3 +1,3 @@
 - [x] Add the two supplied photos to the landing-page section.
 - [x] Name the section “Expertise” in the heading and navigation.
-- [ ] Verify both photos render in the live preview.
+- [x] Verify both photos render in the live preview.
