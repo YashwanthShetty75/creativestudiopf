@@ -8,11 +8,11 @@ const photos = [
 ];
 
 const ExperienceSection = () => (
-  <section id="experience" className="section-padding">
+  <section id="expertise" className="section-padding">
     <div className="mx-auto max-w-[1400px]">
       <AnimatedSection>
         <h2 className="font-display text-foreground" style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}>
-          EXPERIENCE
+          EXPERTISE
         </h2>
       </AnimatedSection>
 
