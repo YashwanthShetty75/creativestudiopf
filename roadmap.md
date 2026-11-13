@@ -1,0 +1,2 @@
+- [ ] Add the two supplied photos to the landing-page section and verify both render.
+- [ ] Name the section “Expertise” in the heading and navigation.
