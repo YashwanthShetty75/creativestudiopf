@@ -1,0 +1,1 @@
+Keep each major landing-page section in its own component and compose them in `Index.tsx` so section content stays isolated.
