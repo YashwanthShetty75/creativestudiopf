@@ -14,7 +14,7 @@ const ExperienceSection = () => (
     <div className="mx-auto max-w-[1400px]">
       <AnimatedSection>
         <h2 className="font-display text-foreground" style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}>
-          EXPERTISE
+          PLAETO
         </h2>
       </AnimatedSection>
 
@@ -31,6 +31,20 @@ const ExperienceSection = () => (
           </AnimatedSection>
         ))}
       </div>
+
+      <AnimatedSection delay={0.3}>
+        <div className="mt-10 max-w-4xl border-l-2 border-primary pl-6 md:pl-8">
+          <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+            My first fellowship at Plaeto was a great opportunity that gave me valuable exposure to marketing in the era of AI. Starting with our first day, I was full of excitement as I met my fellow teammates. Interestingly, we were the youngest among the participants. One thing I expected from this fellowship was practical knowledge that could be applied to real-life situations.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Our main objective was to create a social media post or a video that defined the word “Comfort.” To understand our target audience better, we interviewed customers and created a Google Form to make the process easier. We received numerous responses from parents, which helped us gain better insights into their expectations.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Throughout this experience, my communication and presentation skills improved, and I developed a broader understanding of marketing. Overall, I would say that this fellowship gave me valuable exposure to marketing and helped me understand how it works behind the scenes, making it a great learning experience.
+          </p>
+        </div>
+      </AnimatedSection>
     </div>
   </section>
 );
