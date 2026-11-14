@@ -1,4 +1,4 @@
 - [x] Add the two supplied photos to the landing-page section.
 - [x] Name the section “Expertise” in the heading and navigation.
 - [x] Verify both photos render in the live preview.
-- [x] Title the Expertise section “Plaeto” and add the fellowship story beneath its photos.
+- [x] Keep “Expertise” as the section title and group the Plaeto heading, photos, and story together.
