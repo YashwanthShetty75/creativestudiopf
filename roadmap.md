@@ -2,3 +2,4 @@
 - [x] Name the section “Expertise” in the heading and navigation.
 - [x] Verify both photos render in the live preview.
 - [x] Keep “Expertise” as the section title and group the Plaeto heading, photos, and story together.
+- [x] Make Expertise links open reliably in new tabs and scroll to the section after page load.

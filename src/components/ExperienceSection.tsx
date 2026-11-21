@@ -10,7 +10,7 @@ const photos = [
 ];
 
 const ExperienceSection = () => (
-  <section id="expertise" className="section-padding">
+  <section id="expertise" className="section-padding scroll-mt-24">
     <div className="mx-auto max-w-[1400px]">
       <AnimatedSection>
         <h2 className="font-display text-foreground" style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}>

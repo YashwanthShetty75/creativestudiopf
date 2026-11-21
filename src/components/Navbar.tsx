@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const links = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Work", href: "#portfolio" },
+  { label: "Home", href: "/#hero" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "Work", href: "/#portfolio" },
   { label: "Certificates", href: "/certificates", isRoute: true },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const Navbar = () => {
@@ -24,16 +24,26 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
+
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, link: typeof links[0]) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
     e.preventDefault();
     setMenuOpen(false);
-    if ((link as any).isRoute) {
-      navigate(link.href);
-    } else if (location.pathname !== "/") {
-      navigate("/" + link.href);
-    } else {
-      document.querySelector(link.href)?.scrollIntoView({ behavior: "smooth" });
+    if (location.pathname === "/" && location.hash === link.href.slice(1)) {
+      document.querySelector(link.href.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
     }
+    navigate(link.href);
   };
 
   return (
