@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -15,6 +15,7 @@ const links = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const isInitialLocation = useRef(true);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -25,10 +26,16 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
+    const shouldJumpImmediately = isInitialLocation.current;
+    isInitialLocation.current = false;
+
     if (location.pathname !== "/" || !location.hash) return;
 
     const frame = window.requestAnimationFrame(() => {
-      document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector(location.hash)?.scrollIntoView({
+        behavior: shouldJumpImmediately ? "auto" : "smooth",
+        block: "start",
+      });
     });
 
     return () => window.cancelAnimationFrame(frame);
